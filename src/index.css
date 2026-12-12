@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink font-sans antialiased; }
+h1,h2,h3,h4 { @apply font-head; text-wrap: balance; }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-teal; }
+  .h2 { @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-navy; }
+  .lead { @apply text-base sm:text-lg leading-relaxed text-muted max-w-2xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold transition-colors; }
+  .btn-primary { @apply btn bg-teal text-white hover:bg-navy; }
+  .btn-light { @apply btn bg-white text-navy hover:bg-cyan; }
+  .btn-ghost { @apply btn border border-white/40 text-white hover:bg-white/10; }
+  .btn-outline { @apply btn border border-navy/25 text-navy hover:bg-navy hover:text-white; }
+  .link { @apply inline-flex items-center gap-2 text-sm font-semibold text-teal; }
+  .field { @apply w-full border border-line bg-white px-4 py-3 text-sm text-ink outline-none focus:border-teal focus:ring-1 focus:ring-teal; }
+}
+:focus-visible { outline: 2px solid #20B8C5; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

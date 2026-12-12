@@ -1,0 +1,28 @@
+# Yashda Chemicals website
+
+React + Vite + TypeScript + Tailwind CSS, Framer Motion, Lucide, React Router.
+
+## Run
+    npm install
+    npm run dev        # local development
+    npm run build      # production output in dist/
+
+## Deploy
+- Hostinger / Apache: upload the contents of dist/ (including the hidden .htaccess) to public_html.
+- Vercel / Netlify: build command `npm run build`, output `dist`. Rewrites are included.
+The site expects to be served from the domain root, not a sub-folder.
+
+## Enquiry forms
+Copy `.env.example` to `.env`, set VITE_FORM_ENDPOINT to a form service or your own API that accepts a JSON POST, and rebuild.
+Without it, forms open the visitor's email app addressed to sales@yashdachemicals.com.
+
+## Content
+- Products: src/data/products.ts
+- Industries: src/data/industries.ts
+- Photos: put files in public/images and list them in PHOTOS in src/components/Art.tsx
+
+## Before launch
+- Confirm contact details, product list, descriptions and industry text.
+- Replace illustrations with licensed photographs and add the real logo.
+- Have the Privacy Policy and Terms reviewed (they are drafts).
+- Connect the form endpoint. Add sitemap.xml once the domain is final.
