@@ -26,3 +26,6 @@ Without it, forms open the visitor's email app addressed to sales@yashdachemical
 - Replace illustrations with licensed photographs and add the real logo.
 - Have the Privacy Policy and Terms reviewed (they are drafts).
 - Connect the form endpoint. Add sitemap.xml once the domain is final.
+
+## GitHub Pages
+`npm run build:pages` builds for https://arham993.github.io/yashda/. Publish the contents of dist/ to the gh-pages branch, with a copy of index.html named 404.html (so page links work) and an empty .nojekyll file.

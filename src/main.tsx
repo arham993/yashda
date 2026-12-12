@@ -16,5 +16,5 @@ declare const __HASH_ROUTER__: boolean
 const Router = !__HASH_ROUTER__ ? BrowserRouter : ['http:', 'https:', 'file:'].includes(location.protocol) ? HashRouter : MemoryRouter
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><MotionConfig reducedMotion="user"><Router><App /></Router></MotionConfig></React.StrictMode>,
+  <React.StrictMode><MotionConfig reducedMotion="user"><Router basename={__HASH_ROUTER__ ? undefined : import.meta.env.BASE_URL}><App /></Router></MotionConfig></React.StrictMode>,
 )
