@@ -19,11 +19,11 @@ Without it, forms open the visitor's email app addressed to sales@yashdachemical
 ## Content
 - Products: src/data/products.ts
 - Industries: src/data/industries.ts
-- Photos: put files in public/images and list them in PHOTOS in src/components/Art.tsx
+- Images: src/assets/images. Replace a file with the same name to swap it. The current set is AI-generated and low resolution; use verified, high-resolution photos before launch.
 
 ## Before launch
 - Confirm contact details, product list, descriptions and industry text.
-- Replace illustrations with licensed photographs and add the real logo.
+- Replace the preview images with verified, high-resolution photographs and add the real logo.
 - Have the Privacy Policy and Terms reviewed (they are drafts).
 - Connect the form endpoint. Add sitemap.xml once the domain is final.
 

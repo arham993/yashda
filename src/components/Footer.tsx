@@ -18,7 +18,7 @@ export default function Footer() {
         <Col title="Product categories" items={CATEGORIES.map((c) => [c, catUrl(c)])} />
         <div><h4 className="text-sm font-bold text-white">Technical support</h4><ul className="mt-4 space-y-2.5">{(['tds', 'sds', 'sample', 'application'] as EnquiryType[]).map((t) => <li key={t}><button className="text-left hover:text-cyan" onClick={() => open(t)}>{ENQUIRY[t]}</button></li>)}</ul></div>
       </div>
-      <div className="border-t border-white/10"><div className="wrap flex flex-wrap justify-between gap-3 py-6 text-xs"><span>© {new Date().getFullYear()} Yashda Chemicals. All rights reserved.</span><span className="flex gap-6"><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link></span></div></div>
+      <div className="border-t border-white/10"><div className="wrap flex flex-wrap justify-between gap-3 py-6 text-xs"><span>© {new Date().getFullYear()} Yashda Chemicals. All rights reserved. Images are illustrative.</span><span className="flex gap-6"><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link></span></div></div>
     </footer>
   )
 }

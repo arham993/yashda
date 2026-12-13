@@ -23,8 +23,8 @@ export default function Home() {
   return (
     <>
       <section className="relative flex min-h-[640px] items-center overflow-hidden bg-deep text-white md:h-[88vh]">
-        <div className="absolute inset-0"><Art kind="hero" /></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/70 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]"><Art kind="hero" className="!bg-transparent" /></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-deep/10" />
         <Particles count={70} />
         <div className="wrap relative py-28">
           <motion.p {...up(0.1)} className="eyebrow !text-cyan">Speciality chemicals. Advanced solutions.</motion.p>
@@ -38,7 +38,7 @@ export default function Home() {
       <section className="py-20 lg:py-32">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <motion.div initial="hide" whileInView="show" viewport={{ once: true, amount: 0.3 }} className="aspect-[4/5] max-h-[620px] w-full">
-            <motion.div variants={{ hide: { clipPath: 'inset(0 100% 0 0)' }, show: { clipPath: 'inset(0 0% 0 0)' } }} transition={{ duration: 1 }} className="h-full"><Art kind="lab" label="Illustration of laboratory glassware" /></motion.div>
+            <motion.div variants={{ hide: { clipPath: 'inset(0 100% 0 0)' }, show: { clipPath: 'inset(0 0% 0 0)' } }} transition={{ duration: 1 }} className="h-full"><Art kind="laboratory" label="Illustrative image of a laboratory technician holding a flask" /></motion.div>
           </motion.div>
           <Reveal><p className="eyebrow">About Yashda Chemicals</p><h2 className="h2 mt-4">Connecting Chemical Innovation with Industrial Applications.</h2>
             <p className="lead mt-6">Yashda Chemicals is an India-based speciality chemical distribution company focused on supplying innovative chemical raw materials and performance additives to a diverse range of manufacturing industries.</p>
@@ -77,7 +77,7 @@ export default function Home() {
           <p className="lead mt-4">Our focus is on dependable sourcing, consistent product quality and long-term business relationships.</p>
           <button onClick={() => open('partner')} className="btn-primary group mt-8">Partner With Us <Arrow /></button>
         </Reveal>
-        <div className="order-1 min-h-[320px] lg:order-2"><Art kind="warehouse" label="Illustration of a chemical warehouse aisle" /></div>
+        <div className="order-1 min-h-[320px] lg:order-2"><Art kind="warehouse" label="Illustrative image of a chemical warehouse aisle" /></div>
       </section>
 
       <section className="py-20 lg:py-28"><div className="wrap"><h2 className="h2 mb-12 max-w-3xl">The Right Product Starts with the Right Application.</h2><SupportOptions /></div></section>

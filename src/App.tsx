@@ -10,7 +10,7 @@ import { Catalogue, ProductPage } from './pages/Products'
 import { Brands, Support, Contact, Legal } from './pages/Other'
 import { PageHero } from './components/ui'
 
-export const NotFound = () => <PageHero eyebrow="404" title="Page not found." art="hero"><Link to="/" className="btn-light">Back to home</Link></PageHero>
+export const NotFound = () => <PageHero eyebrow="404" title="Page not found." art="molecular"><Link to="/" className="btn-light">Back to home</Link></PageHero>
 
 export default function App() {
   const { pathname } = useLocation()

@@ -64,10 +64,8 @@ export function CtaBand() {
   const open = useEnquiry()
   return (
     <section className="relative overflow-hidden bg-navy py-20 text-white lg:py-28">
-      <svg className="absolute inset-0 h-full w-full opacity-[0.13]" aria-hidden>
-        <defs><pattern id="hex" width="84" height="144" patternUnits="userSpaceOnUse"><path d="M42 0l42 24v48L42 96 0 72V24zM42 96v48" fill="none" stroke="#20B8C5" /><circle cx="42" cy="0" r="3" fill="#20B8C5" /><circle cx="84" cy="72" r="3" fill="#20B8C5" /></pattern></defs>
-        <rect width="100%" height="100%" fill="url(#hex)" />
-      </svg>
+      <div className="absolute inset-0 opacity-25"><Art kind="molecular" /></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent" />
       <Reveal className="wrap relative">
         <h2 className="max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">Let’s Find the Right Chemical Solution for Your Business.</h2>
         <p className="mt-5 max-w-2xl text-white/75">Connect with Yashda Chemicals to discuss your product requirements, technical applications and sourcing needs.</p>

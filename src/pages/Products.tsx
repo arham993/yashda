@@ -1,12 +1,21 @@
 import { SlidersHorizontal, Search, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { Swatch } from '../components/Art'
+import { img, Swatch } from '../components/Art'
 import { CtaBand, PageHero, ProductCard, useTitle } from '../components/ui'
 import { ENQUIRY, useEnquiry, type EnquiryType } from '../components/Enquiry'
 import { INDUSTRIES } from '../data/industries'
 import { byslug, CATEGORIES, PRODUCTS, type Product } from '../data/products'
 import { NotFound } from '../App'
+
+const SCIENCE: Record<string, [string, string][]> = {
+  'expandable-microspheres': [['microsphere-expansion', 'Microsphere expansion']],
+  'azodicarbonamide': [['cellular-foam', 'Cellular foam structure']],
+  'obsh-foaming-agent': [['cellular-foam', 'Cellular foam structure']],
+  'crest-o-lite': [['cellular-foam', 'Cellular foam structure']],
+  'silicone-microspheres': [['functional-particles', 'Functional particles']],
+  'lumidisp-20': [['light-diffusion', 'Light diffusion'], ['hydrophobic-surface', 'Hydrophobic surface'], ['functional-particles', 'Functional particles']],
+}
 
 const uniq = (a: string[]) => [...new Set(a)].sort()
 const GROUPS: { key: string; title: string; options: [string, string][]; get: (p: Product) => string[] }[] = [
@@ -35,7 +44,7 @@ export function Catalogue() {
   ))
   return (
     <>
-      <PageHero eyebrow="Product catalogue" title="Explore Our Chemical Portfolio." art="foam" />
+      <PageHero eyebrow="Product catalogue" title="Explore Our Chemical Portfolio." art="chemical-samples" />
       <section className="py-12 lg:py-16"><div className="wrap lg:grid lg:grid-cols-[260px_1fr] lg:gap-10">
         <aside className="hidden lg:block" aria-label="Filters"><p className="eyebrow mb-2">Filters</p>{filters}</aside>
         <div>
@@ -69,7 +78,7 @@ export function ProductPage() {
       <section className="pb-16 pt-28 lg:pt-36"><div className="wrap">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted"><Link to="/">Home</Link> / <Link to="/products">Products</Link> / <span className="text-navy">{p.name}</span></nav>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div><div className="aspect-[3/2] border border-line"><Swatch seed={p.slug} /></div><p className="mt-2 font-mono text-[11px] text-muted">Illustrative graphic, not a product photograph.</p></div>
+          <div><div className="aspect-[4/3] border border-line"><Swatch seed={p.slug} /></div><p className="mt-2 font-mono text-[11px] text-muted">Illustrative image, not a product photograph.</p></div>
           <div>
             <p className="eyebrow">{p.category}</p><h1 className="mt-3 text-4xl font-extrabold text-navy sm:text-5xl">{p.name}</h1><p className="lead mt-5">{p.description}</p>
             {p.note && <p className="mt-5 border-l-4 border-teal bg-off p-4 text-sm">{p.note}</p>}
@@ -83,6 +92,7 @@ export function ProductPage() {
           </div>
         </div>
       </div></section>
+      {SCIENCE[p.slug] && <section className="pb-16"><div className="wrap grid gap-4 md:grid-cols-3">{SCIENCE[p.slug].map(([f, t]) => <figure key={f}><img src={img(`sci-${f}`)} alt="" loading="lazy" className="w-full" /><figcaption className="mt-2 font-mono text-[11px] text-muted">{t} (illustrative)</figcaption></figure>)}</div></section>}
       {!!related.length && <section className="bg-off py-16"><div className="wrap"><h2 className="text-2xl font-extrabold text-navy">Related products</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((x) => <ProductCard key={x.slug} product={x} />)}</div></div></section>}
       <CtaBand />
     </>

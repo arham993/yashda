@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { CtaBand, IndustryCard, PageHero, ProductCard, Reveal, useTitle } from '../components/ui'
+import Art from '../components/Art'
 import { useEnquiry } from '../components/Enquiry'
 import { INDUSTRIES } from '../data/industries'
 import { PRODUCTS } from '../data/products'
@@ -10,7 +11,7 @@ export function Industries() {
   useTitle('Industries')
   return (
     <>
-      <PageHero eyebrow="Industries" title="Chemical Solutions Across Industries." art="pipes" />
+      <PageHero eyebrow="Industries" title="Chemical Solutions Across Industries." art="molecular" />
       <section className="py-16 lg:py-24"><div className="wrap space-y-16">{INDUSTRIES.map((x, i) => (
         <Reveal key={x.slug} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <IndustryCard industry={x} className={`w-full lg:aspect-[4/3] ${i % 2 ? 'lg:order-2' : ''}`} />
@@ -29,10 +30,10 @@ export function IndustryPage() {
   const products = PRODUCTS.filter((p) => p.industries.includes(x.slug))
   return (
     <>
-      <PageHero eyebrow={x.name} title={x.title} art={x.art} crumbs={[['Home', '/'], ['Industries', '/industries'], [x.name]]}>
+      <PageHero eyebrow={x.name} title={x.title} art="molecular" crumbs={[['Home', '/'], ['Industries', '/industries'], [x.name]]}>
         <button className="btn-light" onClick={() => open('quote')}>Request a Quote</button><button className="btn-ghost" onClick={() => open('application')}>Discuss Your Application</button>
       </PageHero>
-      <section className="py-20"><div className="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr]"><h2 className="h2">Industry introduction</h2><p className="text-xl leading-relaxed text-navy">{x.intro}</p></div></section>
+      <section className="py-20"><div className="wrap grid items-center gap-10 lg:grid-cols-2"><div><h2 className="h2">Industry introduction</h2><p className="mt-6 text-xl leading-relaxed text-navy">{x.intro}</p></div><div className="aspect-[3/2] w-full"><Art kind={x.art} label={`Illustrative image for ${x.name}`} /></div></div></section>
       <section className="bg-off py-20"><div className="wrap"><h2 className="h2">Manufacturing challenges</h2><div className="mt-10 grid gap-8 md:grid-cols-3">{x.challenges.map(([t, d]) => <Reveal key={t} className="border-t-2 border-teal pt-5"><h3 className="text-lg font-bold text-navy">{t}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p></Reveal>)}</div></div></section>
       <section className="py-20"><div className="wrap">
         <h2 className="h2">Relevant chemical solutions</h2>
