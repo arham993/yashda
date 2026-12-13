@@ -27,7 +27,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-deep/10" />
         <Particles count={70} />
         <div className="wrap relative pb-14 pt-24 md:py-28">
-          <motion.p {...up(0.1)} className="eyebrow !text-cyan">Speciality chemicals. Advanced solutions.</motion.p>
+          <motion.p {...up(0.1)} className="eyebrow !text-sky">Speciality chemicals. Advanced solutions.</motion.p>
           <motion.h1 {...up(0.2)} className="mt-5 max-w-4xl text-[clamp(2.1rem,6vw,5rem)] font-extrabold leading-[1.04] tracking-tight">Chemistry That Drives Industrial Innovation.</motion.h1>
           <motion.p {...up(0.35)} className="mt-6 max-w-2xl leading-relaxed text-white/80 sm:text-lg">Yashda Chemicals delivers performance-driven speciality chemicals and industrial raw materials that help manufacturers improve product performance, optimise processing and unlock new possibilities.</motion.p>
           <motion.div {...up(0.5)} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap"><Link to="/products" className="btn-light group">Explore Our Products <Arrow /></Link><Link to="/industries" className="btn-ghost">Discover Our Industries</Link></motion.div>

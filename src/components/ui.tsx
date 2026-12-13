@@ -22,8 +22,8 @@ export function PageHero({ eyebrow, title, text, art, crumbs, children }: { eyeb
     <section className="relative isolate overflow-hidden bg-deep pb-12 pt-24 text-white sm:pb-16 sm:pt-32 lg:pb-24 lg:pt-44">
       <div className="absolute inset-0 -z-10"><Art kind={art} /><div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/90 to-deep/30" /></div>
       <div className="wrap">
-        {crumbs && <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-white/70">{crumbs.map(([l, to], i) => <span key={l} className="flex items-center gap-1.5">{i > 0 && <ChevronRight size={12} />}{to ? <Link to={to} className="hover:text-cyan">{l}</Link> : l}</span>)}</nav>}
-        <p className="eyebrow !text-cyan">{eyebrow}</p>
+        {crumbs && <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-white/70">{crumbs.map(([l, to], i) => <span key={l} className="flex items-center gap-1.5">{i > 0 && <ChevronRight size={12} />}{to ? <Link to={to} className="hover:text-sky">{l}</Link> : l}</span>)}</nav>}
+        <p className="eyebrow !text-sky">{eyebrow}</p>
         <h1 className="mt-4 max-w-4xl text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
         {text && <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{text}</p>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
@@ -54,7 +54,7 @@ export function IndustryCard({ industry: x, className = '' }: { industry: Indust
       <div className="relative p-6 lg:p-8">
         <h3 className="text-2xl font-bold">{x.name}</h3>
         <p className="mt-2 max-w-md text-sm text-white/80">{x.short}</p>
-        <span className="link mt-4 !text-cyan">Explore Industry <Arrow /></span>
+        <span className="link mt-4 !text-sky">Explore Industry <Arrow /></span>
       </div>
     </Link>
   )

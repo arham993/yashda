@@ -11,11 +11,11 @@ export default function Particles({ count = 60, links = true, className = '' }) 
       g.clearRect(0, 0, w, h)
       for (const d of dots) {
         d.x = (d.x + d.vx + 1) % 1; d.y = (d.y + d.vy + 1) % 1
-        g.beginPath(); g.arc(d.x * w, d.y * h, d.r, 0, 7); g.fillStyle = 'rgba(32,184,197,.75)'; g.fill()
+        g.beginPath(); g.arc(d.x * w, d.y * h, d.r, 0, 7); g.fillStyle = 'rgba(124,192,245,.75)'; g.fill()
       }
       if (links) for (let a = 0; a < dots.length; a++) for (let b = a + 1; b < dots.length; b++) {
         const dx = (dots[a].x - dots[b].x) * w, dy = (dots[a].y - dots[b].y) * h, dist = Math.hypot(dx, dy)
-        if (dist < 120) { g.strokeStyle = `rgba(32,184,197,${0.28 * (1 - dist / 120)})`; g.beginPath(); g.moveTo(dots[a].x * w, dots[a].y * h); g.lineTo(dots[b].x * w, dots[b].y * h); g.stroke() }
+        if (dist < 120) { g.strokeStyle = `rgba(124,192,245,${0.28 * (1 - dist / 120)})`; g.beginPath(); g.moveTo(dots[a].x * w, dots[a].y * h); g.lineTo(dots[b].x * w, dots[b].y * h); g.stroke() }
       }
       if (!still && visible) id = requestAnimationFrame(draw)
     }

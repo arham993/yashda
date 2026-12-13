@@ -3,8 +3,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#0B1F35', deep: '#071421', teal: '#008C95', cyan: '#20B8C5',
-        off: '#F5F7F9', line: '#E5E9EF', ink: '#142333', muted: '#64748B',
+        sky: '#7CC0F5',
+        navy: '#05254B', deep: '#05254B', teal: '#005DAA', cyan: '#0078D4',
+        off: '#F0F6FC', line: '#DCE5EF', ink: '#334155', muted: '#334155',
       },
       fontFamily: {
         head: ['Manrope', 'system-ui', 'sans-serif'],

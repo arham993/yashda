@@ -42,7 +42,7 @@ export function IndustryPage() {
         <div className="mt-6 card-grid lg:grid-cols-4">{products.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
         {x.note && <p className="mt-8 border-l-4 border-teal bg-off p-5 text-sm leading-relaxed">{x.note}</p>}
       </div></section>
-      <section className="bg-navy py-12 sm:py-20 text-white"><div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]"><h2 className="text-3xl font-extrabold sm:text-5xl">Key applications</h2><ul className="grid gap-x-10 sm:grid-cols-2">{x.applications.map((a) => <li key={a} className="flex gap-3 border-b border-white/15 py-4"><Check className="shrink-0 text-cyan" size={20} />{a}</li>)}</ul></div></section>
+      <section className="bg-navy py-12 sm:py-20 text-white"><div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]"><h2 className="text-3xl font-extrabold sm:text-5xl">Key applications</h2><ul className="grid gap-x-10 sm:grid-cols-2">{x.applications.map((a) => <li key={a} className="flex gap-3 border-b border-white/15 py-4"><Check className="shrink-0 text-sky" size={20} />{a}</li>)}</ul></div></section>
       <section className="py-12 sm:py-20"><div className="wrap"><h2 className="h2">Related industries</h2><div className="mt-10 grid gap-3 md:grid-cols-3">{x.related.map((s) => <IndustryCard key={s} industry={INDUSTRIES.find((i) => i.slug === s)!} />)}</div></div></section>
       <CtaBand />
     </>
