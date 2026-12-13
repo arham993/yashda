@@ -59,9 +59,9 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={(type, product) => setState({ type, product })}>
       {children}
-      <dialog ref={ref} onClose={() => setState(null)} aria-label={state ? ENQUIRY[state.type] : 'Enquiry'} className="max-h-[90vh] w-[min(640px,94vw)] overflow-y-auto bg-white p-0 backdrop:bg-deep/70">
-        {state && <div className="p-6 sm:p-9">
-          <div className="mb-6 flex items-start justify-between gap-4"><h2 className="text-2xl font-extrabold text-navy">{ENQUIRY[state.type]}</h2><button aria-label="Close" onClick={() => ref.current?.close()} className="p-1"><X /></button></div>
+      <dialog ref={ref} onClose={() => setState(null)} aria-label={state ? ENQUIRY[state.type] : 'Enquiry'} className="max-h-[100dvh] w-full max-w-full overflow-x-hidden sm:max-h-[90vh] sm:w-[min(640px,94vw)] overflow-y-auto bg-white p-0 backdrop:bg-deep/70">
+        {state && <div className="p-5 sm:p-9">
+          <div className="mb-6 flex items-start justify-between gap-4"><h2 className="text-2xl font-extrabold text-navy">{ENQUIRY[state.type]}</h2><button aria-label="Close" onClick={() => ref.current?.close()} className="-mr-2 -mt-2 p-3"><X /></button></div>
           <EnquiryForm type={state.type} product={state.product} />
         </div>}
       </dialog>

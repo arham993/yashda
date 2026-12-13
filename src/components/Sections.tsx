@@ -10,7 +10,7 @@ export function Spotlights() {
     <>
       <section className="bg-off">
         <div className="grid lg:grid-cols-2">
-          <div className="flex min-h-[340px] items-center bg-navy"><img src={img('brand-crest')} alt="Illustrative image of a lightweight shoe sole with its cellular structure" className="w-full" /></div>
+          <div className="flex min-h-[220px] items-center lg:min-h-[340px] bg-navy"><img src={img('brand-crest')} alt="Illustrative image of a lightweight shoe sole with its cellular structure" className="w-full" /></div>
           <Reveal className="px-5 py-16 sm:px-12 lg:py-24">
             <p className="font-head text-2xl font-extrabold tracking-wide text-teal">CREST-O-LITE</p>
             <p className="eyebrow mt-4">Speciality performance additive</p>
@@ -24,7 +24,7 @@ export function Spotlights() {
       <section className="relative overflow-hidden bg-deep text-white">
         <div className="absolute -right-40 top-0 h-[600px] w-[600px] rounded-full bg-cyan/15 blur-[120px]" />
         <Particles count={80} links={false} />
-        <div className="wrap relative grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
+        <div className="wrap relative grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-2 lg:py-28">
           <Reveal>
             <p className="font-head text-2xl font-extrabold tracking-wide text-cyan">LUMIDISP 20</p>
             <p className="eyebrow mt-4 !text-cyan">Advanced silicone microsphere technology</p>
@@ -51,11 +51,11 @@ export const WHY = [
 
 export function Why() {
   return (
-    <section className="py-20 lg:py-28">
+    <section className="py-12 sm:py-20 lg:py-28">
       <div className="wrap grid gap-12 lg:grid-cols-3">
         <Reveal><h2 className="h2">More Than Chemical Supply.</h2><p className="lead mt-5">We focus on building dependable relationships and delivering chemical solutions aligned with industrial requirements.</p></Reveal>
         <div className="grid border-l border-t border-line sm:grid-cols-2 lg:col-span-2">
-          {WHY.map(([I, t, d], i) => <Reveal key={t} delay={(i % 2) * 0.1} className="border-b border-r border-line p-7"><I size={30} strokeWidth={1.2} className="text-teal" /><h3 className="mt-5 text-lg font-bold text-navy">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></Reveal>)}
+          {WHY.map(([I, t, d], i) => <Reveal key={t} delay={(i % 2) * 0.1} className="border-b border-r border-line p-5 sm:p-7"><I size={30} strokeWidth={1.2} className="text-teal" /><h3 className="mt-5 text-lg font-bold text-navy">{t}</h3><p className="mt-2 text-sm text-muted">{d}</p></Reveal>)}
         </div>
       </div>
     </section>
@@ -66,8 +66,8 @@ export function SupportOptions() {
   const open = useEnquiry()
   const opts: [EnquiryType, typeof FileText, string][] = [['tds', FileText, 'Product specifications and typical properties.'], ['sds', ShieldAlert, 'Handling, storage and safety information.'], ['sample', Package, 'Evaluate a material in your own process.'], ['application', MessagesSquare, 'Tell us what you are trying to achieve.']]
   return (
-    <div className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-      {opts.map(([t, I, d]) => <button key={t} onClick={() => open(t)} className="group bg-white p-7 text-left transition-colors hover:bg-navy"><I size={28} strokeWidth={1.3} className="text-teal group-hover:text-cyan" /><h3 className="mt-8 text-lg font-bold text-navy group-hover:text-white">{ENQUIRY[t]}</h3><p className="mt-2 text-sm text-muted group-hover:text-white/70">{d}</p><span className="link mt-6 group-hover:!text-cyan">Open form <Arrow /></span></button>)}
+    <div className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+      {opts.map(([t, I, d]) => <button key={t} onClick={() => open(t)} className="group bg-white p-4 text-left sm:p-7 transition-colors hover:bg-navy"><I size={28} strokeWidth={1.3} className="text-teal group-hover:text-cyan" /><h3 className="mt-5 text-sm font-bold sm:mt-8 sm:text-lg text-navy group-hover:text-white">{ENQUIRY[t]}</h3><p className="mt-2 hidden text-sm text-muted group-hover:text-white/70 sm:block">{d}</p><span className="link mt-4 sm:mt-6 group-hover:!text-cyan">Open form <Arrow /></span></button>)}
     </div>
   )
 }

@@ -9,7 +9,7 @@ export function Brands() {
 
 export function Support() {
   useTitle('Technical Support')
-  return <><PageHero eyebrow="Technical support" title="The Right Product Starts with the Right Application." text="Request documentation or samples, or tell us about your process so we can help identify suitable materials." art="quality-control" /><section className="py-20"><div className="wrap"><SupportOptions /><p className="mt-8 max-w-3xl text-sm text-muted">Product information on this website is for general guidance. Suitability for a specific application must be confirmed through your own evaluation and the relevant Technical and Safety Data Sheets.</p></div></section><CtaBand /></>
+  return <><PageHero eyebrow="Technical support" title="The Right Product Starts with the Right Application." text="Request documentation or samples, or tell us about your process so we can help identify suitable materials." art="quality-control" /><section className="py-12 sm:py-20"><div className="wrap"><SupportOptions /><p className="mt-8 max-w-3xl text-sm text-muted">Product information on this website is for general guidance. Suitability for a specific application must be confirmed through your own evaluation and the relevant Technical and Safety Data Sheets.</p></div></section><CtaBand /></>
 }
 
 export function Contact() {
@@ -17,7 +17,7 @@ export function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact us" title="Talk to Us About Your Requirements." art="logistics" />
-      <section className="py-20"><div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <section className="py-12 sm:py-20"><div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div><h2 className="text-2xl font-extrabold text-navy">Yashda Chemicals</h2><dl className="mt-6 space-y-5 text-sm"><div><dt className="eyebrow">Location</dt><dd className="mt-1">New Delhi, India</dd></div><div><dt className="eyebrow">Email</dt><dd className="mt-1"><a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a></dd></div><div><dt className="eyebrow">Website</dt><dd className="mt-1">www.yashdachemicals.com</dd></div></dl></div>
         <div className="border border-line p-6 sm:p-9"><h2 className="mb-6 text-2xl font-extrabold text-navy">Send an Enquiry</h2><EnquiryForm type="general" /></div>
       </div></section>

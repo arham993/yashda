@@ -5,15 +5,18 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { INDUSTRIES } from '../data/industries'
 import { CATEGORIES, PRODUCTS } from '../data/products'
 import { useEnquiry } from './Enquiry'
+import mark from '../assets/logo/mark.png'
+import word from '../assets/logo/word.png'
+import wordWhite from '../assets/logo/word-white.png'
 
 export const ICONS = [Footprints, PaintRoller, Layers, Cylinder, Cable, Shirt, Lightbulb]
 const NAV: [string, string, ('ind' | 'prod')?][] = [['Home', '/'], ['About Us', '/about'], ['Industries', '/industries', 'ind'], ['Products', '/products', 'prod'], ['Speciality Brands', '/speciality-brands'], ['Technical Support', '/technical-support'], ['Contact Us', '/contact']]
 export const catUrl = (c: string) => `/products?category=${encodeURIComponent(c)}`
 
 export const Logo = ({ light }: { light?: boolean }) => (
-  <Link to="/" className="flex items-center gap-2.5" aria-label="Yashda Chemicals home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden><path d="M17 2l13 7.5v15L17 32 4 24.500v-15z" fill="none" stroke="#20B8C5" strokeWidth="2.200" /><circle cx="17" cy="17" r="5" fill="#008C95" /></svg>
-    <span className={`font-head leading-none ${light ? 'text-white' : 'text-navy'}`}><span className="block text-lg font-extrabold tracking-tight">YASHDA</span><span className="block text-[9px] font-bold tracking-[0.34em] opacity-70">CHEMICALS</span></span>
+  <Link to="/" className="flex shrink-0 items-center gap-2 py-1 sm:gap-2.5" aria-label="Yashda Chemicals home">
+    <img src={mark} alt="" className={`h-8 w-auto sm:h-10 ${light ? 'brightness-0 invert' : ''}`} />
+    <img src={light ? wordWhite : word} alt="Yashda Chemicals" className="h-6 w-auto sm:h-8" />
   </Link>
 )
 
@@ -28,7 +31,7 @@ function SearchPanel({ close }: { close: () => void }) {
         <div className="flex items-center gap-4 border-b-2 border-navy pb-3">
           <Search className="text-teal" />
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products and industries" className="w-full min-w-0 text-xl outline-none sm:text-3xl" />
-          <button onClick={close} aria-label="Close search"><X /></button>
+          <button onClick={close} aria-label="Close search" className="p-2"><X /></button>
         </div>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <div><p className="eyebrow">Products</p><ul className="mt-4 divide-y divide-line">{prods.map((p) => <li key={p.slug}><Link onClick={close} to={`/products/${p.slug}`} className="flex justify-between gap-4 py-3 hover:text-teal"><span className="font-semibold">{p.name}</span><span className="text-xs text-muted">{p.category}</span></Link></li>)}</ul>{!prods.length && <p className="mt-4 text-sm text-muted">{q ? 'No matching products. Try a chemical name or application.' : 'Start typing a chemical name or application.'}</p>}</div>
@@ -57,7 +60,7 @@ export default function Header() {
   return (
     <>
       <header onMouseLeave={() => setMega(null)} className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? 'border-line bg-white' : 'border-white/15 bg-transparent'}`}>
-        <div className="wrap !max-w-[1440px] flex h-20 items-center justify-between gap-4">
+        <div className="wrap !max-w-[1440px] flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4">
           <Logo light={!solid} />
           <nav className={`hidden items-center gap-5 text-[13px] font-semibold xl:flex ${tone}`} aria-label="Main">
             {NAV.map(([label, to, key]) => (
@@ -67,10 +70,10 @@ export default function Header() {
               </div>
             ))}
           </nav>
-          <div className={`flex items-center gap-2 ${tone}`}>
-            <button onClick={() => setSearch(true)} aria-label="Search" className="p-2 hover:text-cyan"><Search size={20} /></button>
-            <button onClick={() => enquire('quote')} className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">Request a Quote</button>
-            <button onClick={() => setDrawer(true)} aria-label="Open menu" className="p-2 xl:hidden"><Menu /></button>
+          <div className={`flex items-center gap-0.5 sm:gap-2 ${tone}`}>
+            <button onClick={() => setSearch(true)} aria-label="Search" className="p-2.5 hover:text-cyan"><Search size={20} /></button>
+            <button onClick={() => enquire('quote')} aria-label="Request a Quote" className="btn-primary !px-3 !py-2.5 !text-xs sm:!px-5 sm:!text-sm"><span className="sm:hidden">Quote</span><span className="hidden sm:inline">Request a Quote</span></button>
+            <button onClick={() => setDrawer(true)} aria-label="Open menu" className="p-2.5 xl:hidden"><Menu /></button>
           </div>
         </div>
         <AnimatePresence>
@@ -96,7 +99,7 @@ export default function Header() {
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} className="fixed inset-0 z-50 bg-deep/60" />
             <motion.aside initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'tween', duration: 0.3 }} className="fixed inset-y-0 right-0 z-[55] flex w-[min(380px,90vw)] flex-col overflow-y-auto bg-white p-6" aria-label="Mobile menu">
-              <div className="flex items-center justify-between"><Logo /><button onClick={() => setDrawer(false)} aria-label="Close menu"><X /></button></div>
+              <div className="flex items-center justify-between"><Logo /><button onClick={() => setDrawer(false)} aria-label="Close menu" className="p-3"><X /></button></div>
               <nav className="mt-6 divide-y divide-line">
                 {NAV.map(([label, to, key]) => (
                   <div key={to}>

@@ -39,7 +39,7 @@ export function Catalogue() {
   const filters = GROUPS.map((g) => (
     <details key={g.key} open={g.key === 'category' || g.key === 'industry' || params.has(g.key)} className="border-b border-line py-3">
       <summary className="cursor-pointer text-sm font-bold text-navy">{g.title}</summary>
-      <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">{g.options.map(([v, l]) => <label key={v} className="flex gap-2.5 text-sm text-muted"><input type="checkbox" className="mt-0.5 accent-teal" checked={params.getAll(g.key).includes(v)} onChange={() => toggle(g.key, v)} />{l}</label>)}</div>
+      <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">{g.options.map(([v, l]) => <label key={v} className="flex gap-2.5 py-1.5 text-sm text-muted lg:py-0"><input type="checkbox" className="mt-0.5 accent-teal" checked={params.getAll(g.key).includes(v)} onChange={() => toggle(g.key, v)} />{l}</label>)}</div>
     </details>
   ))
   return (
@@ -54,14 +54,14 @@ export function Catalogue() {
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-sm text-muted" aria-live="polite">{list.length} of {PRODUCTS.length} products</p>
-            <label className="text-sm text-muted">Sort <select value={sort} onChange={(e) => set('sort', e.target.value)} className="ml-2 border border-line bg-white p-2 text-ink"><option value="az">Alphabetical A–Z</option><option value="za">Alphabetical Z–A</option><option value="featured">Featured Products</option></select></label>
+            <label className="text-sm text-muted">Sort <select value={sort} onChange={(e) => set('sort', e.target.value)} className="ml-2 border border-line bg-white p-2 text-base text-ink sm:text-sm"><option value="az">Alphabetical A–Z</option><option value="za">Alphabetical Z–A</option><option value="featured">Featured Products</option></select></label>
           </div>
           {!!active.length && <div className="mt-3 flex flex-wrap gap-2">{active.map((a) => <button key={a.k + a.v} onClick={() => toggle(a.k, a.v)} className="flex items-center gap-1.5 bg-navy px-3 py-1.5 text-xs text-white" aria-label={`Remove filter ${a.label}`}>{a.label}<X size={12} /></button>)}<button onClick={() => setParams({}, { replace: true })} className="text-xs font-semibold text-teal underline">Clear all</button></div>}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+          <div className="mt-6 card-grid xl:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} product={p} />)}</div>
           {!list.length && <div className="mt-6 bg-off p-8 text-sm">No products match these filters. <button onClick={() => setParams({}, { replace: true })} className="font-semibold text-teal underline">Clear filters</button></div>}
         </div>
       </div></section>
-      {drawer && <div className="fixed inset-0 z-[55] flex flex-col justify-end bg-deep/60 lg:hidden" onClick={() => setDrawer(false)}><div role="dialog" aria-label="Filters" onClick={(e) => e.stopPropagation()} className="flex max-h-[85vh] flex-col bg-white"><div className="flex justify-between border-b border-line p-5"><h2 className="font-bold text-navy">Filters</h2><button aria-label="Close filters" onClick={() => setDrawer(false)}><X /></button></div><div className="overflow-y-auto px-5">{filters}</div><button className="btn-primary m-4" onClick={() => setDrawer(false)}>Show {list.length} products</button></div></div>}
+      {drawer && <div className="fixed inset-0 z-[55] flex flex-col justify-end bg-deep/60 lg:hidden" onClick={() => setDrawer(false)}><div role="dialog" aria-label="Filters" onClick={(e) => e.stopPropagation()} className="flex max-h-[85vh] flex-col bg-white"><div className="flex justify-between border-b border-line p-5"><h2 className="font-bold text-navy">Filters</h2><button className="-m-2 p-2" aria-label="Close filters" onClick={() => setDrawer(false)}><X /></button></div><div className="overflow-y-auto px-5">{filters}</div><button className="btn-primary m-4" onClick={() => setDrawer(false)}>Show {list.length} products</button></div></div>}
       <CtaBand />
     </>
   )
@@ -83,17 +83,17 @@ export function ProductPage() {
             <p className="eyebrow">{p.category}</p><h1 className="mt-3 text-4xl font-extrabold text-navy sm:text-5xl">{p.name}</h1><p className="lead mt-5">{p.description}</p>
             {p.note && <p className="mt-5 border-l-4 border-teal bg-off p-4 text-sm">{p.note}</p>}
             <dl className="mt-7 divide-y divide-line border-y border-line text-sm">
-              <div className="grid grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Type</dt><dd>{p.type}</dd></div>
-              <div className="grid grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Applications</dt><dd>{p.applications.join(', ')}</dd></div>
-              <div className="grid grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Industries</dt><dd>{p.industries.map((s, i) => <span key={s}>{i > 0 && ', '}<Link className="text-teal underline" to={`/industries/${s}`}>{INDUSTRIES.find((x) => x.slug === s)!.name}</Link></span>)}</dd></div>
-              <div className="grid grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Specifications</dt><dd>Available on request through the Technical Data Sheet.</dd></div>
+              <div className="grid grid-cols-[100px_1fr] gap-2 sm:grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Type</dt><dd>{p.type}</dd></div>
+              <div className="grid grid-cols-[100px_1fr] gap-2 sm:grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Applications</dt><dd>{p.applications.join(', ')}</dd></div>
+              <div className="grid grid-cols-[100px_1fr] gap-2 sm:grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Industries</dt><dd>{p.industries.map((s, i) => <span key={s}>{i > 0 && ', '}<Link className="text-teal underline" to={`/industries/${s}`}>{INDUSTRIES.find((x) => x.slug === s)!.name}</Link></span>)}</dd></div>
+              <div className="grid grid-cols-[100px_1fr] gap-2 sm:grid-cols-[130px_1fr] py-3"><dt className="font-mono text-muted">Specifications</dt><dd>Available on request through the Technical Data Sheet.</dd></div>
             </dl>
-            <div className="mt-7 flex flex-wrap gap-3">{(['quote', 'sample', 'tds', 'sds'] as EnquiryType[]).map((t, i) => <button key={t} onClick={() => open(t, p.name)} className={i ? 'btn-outline' : 'btn-primary'}>{ENQUIRY[t]}</button>)}</div>
+            <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">{(['quote', 'sample', 'tds', 'sds'] as EnquiryType[]).map((t, i) => <button key={t} onClick={() => open(t, p.name)} className={i ? 'btn-outline' : 'btn-primary'}>{ENQUIRY[t]}</button>)}</div>
           </div>
         </div>
       </div></section>
       {SCIENCE[p.slug] && <section className="pb-16"><div className="wrap grid gap-4 md:grid-cols-3">{SCIENCE[p.slug].map(([f, t]) => <figure key={f}><img src={img(`sci-${f}`)} alt="" loading="lazy" className="w-full" /><figcaption className="mt-2 font-mono text-[11px] text-muted">{t} (illustrative)</figcaption></figure>)}</div></section>}
-      {!!related.length && <section className="bg-off py-16"><div className="wrap"><h2 className="text-2xl font-extrabold text-navy">Related products</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((x) => <ProductCard key={x.slug} product={x} />)}</div></div></section>}
+      {!!related.length && <section className="bg-off py-16"><div className="wrap"><h2 className="text-2xl font-extrabold text-navy">Related products</h2><div className="mt-8 card-grid lg:grid-cols-4">{related.map((x) => <ProductCard key={x.slug} product={x} />)}</div></div></section>}
       <CtaBand />
     </>
   )
