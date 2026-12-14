@@ -13,9 +13,9 @@ React + Vite + TypeScript + Tailwind CSS, Framer Motion, Lucide, React Router.
 The site expects to be served from the domain root, not a sub-folder.
 
 ## Enquiry forms
-Every form posts to a Google Apps Script web app (URL in src/components/Enquiry.tsx), which adds a row to the "Enquiries" tab of the sheet.
+Every form posts to a Google Apps Script web app (URL: VITE_FORM_ENDPOINT in .env), which adds a row to the "Enquiries" tab of the sheet.
 The body is JSON sent as text/plain: subject, name, company, email, phone, product, quantity, message.
-To use a different endpoint, set VITE_FORM_ENDPOINT and rebuild.
+To use a different endpoint, change VITE_FORM_ENDPOINT in .env (or override it in .env.local or your host's settings) and rebuild.
 If you edit the script, publish it with Deploy > Manage deployments > Edit > New version so the URL stays the same.
 
 ## Content

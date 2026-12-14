@@ -8,9 +8,8 @@ export const ENQUIRY: Record<EnquiryType, string> = {
   sample: 'Request a Product Sample', application: 'Discuss Your Application', partner: 'Partner With Us', general: 'Send an Enquiry',
 }
 export const EMAIL = 'sales@yashdachemicals.com'
-// Google Apps Script web app that adds each enquiry as a row in the client's sheet.
-// Set VITE_FORM_ENDPOINT at build time to send enquiries somewhere else.
-const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || 'https://script.google.com/macros/s/AKfycbz0uuTDOIroiqG-ape6E5KsNKH9JghmLonq4WI7hwNKblOUFgLPMUdhu7_s1YBNAuE3/exec'
+// Google Apps Script web app that adds each enquiry as a row in the client's sheet. Set in .env.
+const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
 
 export function EnquiryForm({ type, product = '' }: { type: EnquiryType; product?: string }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -20,6 +19,7 @@ export function EnquiryForm({ type, product = '' }: { type: EnquiryType; product
     if (data.website) return // honeypot
     delete data.website
     const subject = `${ENQUIRY[type]}${data.product ? ` - ${data.product}` : ''}`
+    if (!ENDPOINT) return setStatus('error')
     setStatus('sending')
     try {
       // text/plain keeps this a "simple" request: Apps Script cannot answer a CORS preflight.
