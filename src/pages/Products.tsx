@@ -78,7 +78,7 @@ export function ProductPage() {
       <section className="pb-16 pt-28 lg:pt-36"><div className="wrap">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted"><Link to="/">Home</Link> / <Link to="/products">Products</Link> / <span className="text-navy">{p.name}</span></nav>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div><div className="mx-auto aspect-square w-full max-w-[560px] border border-line"><Swatch seed={p.slug} /></div><p className="mt-2 font-mono text-[11px] text-muted">Illustrative image, not a product photograph.</p></div>
+          <div><div className="mx-auto aspect-square w-full max-w-[560px] border border-line"><Swatch seed={p.slug} /></div></div>
           <div>
             <p className="eyebrow">{p.category}</p><h1 className="mt-3 text-4xl font-extrabold text-navy sm:text-5xl">{p.name}</h1><p className="lead mt-5">{p.description}</p>
             {p.note && <p className="mt-5 border-l-4 border-teal bg-off p-4 text-sm">{p.note}</p>}
