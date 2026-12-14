@@ -10,7 +10,7 @@ export function Spotlights() {
     <>
       <section className="bg-off">
         <div className="grid lg:grid-cols-2">
-          <div className="flex min-h-[220px] items-center lg:min-h-[340px] bg-navy"><img src={img('brand-crest')} alt="Illustrative image of a lightweight shoe sole with its cellular structure" className="w-full" /></div>
+          <div className="flex min-h-[220px] items-center lg:min-h-[340px] bg-navy"><img src={img('brand-crest')} alt="Illustrative image of a footwear sole and polymer pellets" className="mx-auto aspect-square w-full max-w-[520px] object-cover" /></div>
           <Reveal className="px-5 py-16 sm:px-12 lg:py-24">
             <p className="font-head text-2xl font-extrabold tracking-wide text-teal">CREST-O-LITE</p>
             <p className="eyebrow mt-4">Speciality performance additive</p>
@@ -33,7 +33,7 @@ export function Spotlights() {
             <ul className="mt-7 divide-y divide-white/10 border-y border-white/10 font-mono text-sm">{['Fine spherical particle morphology', 'Hydrophobic characteristics', 'Lubricating properties', 'Functional surface modification', 'Potential light-diffusion applications'].map((t, i) => <li key={t} className="flex gap-4 py-3"><span className="text-sky">0{i + 1}</span>{t}</li>)}</ul>
             <Link to="/products/lumidisp-20" className="btn-light group mt-9">Discover LUMIDISP 20 <Arrow /></Link>
           </Reveal>
-          <Reveal delay={0.15}><figure><img src={img('brand-lumidisp')} alt="Illustrative image of microspheres above an illuminated diffuser panel" className="w-full border border-cyan/30 shadow-[0_0_80px_rgba(0,120,212,.35)]" /><figcaption className="mt-3 font-mono text-xs text-white/50">Illustrative image, not a micrograph.</figcaption></figure></Reveal>
+          <Reveal delay={0.15}><figure><img src={img('brand-lumidisp')} alt="Reference microscopy image of spherical microparticles" className="mx-auto aspect-square w-full max-w-[520px] object-cover border border-cyan/30 shadow-[0_0_80px_rgba(0,120,212,.35)]" /><figcaption className="mt-3 font-mono text-xs text-white/50">Reference image of spherical particles.</figcaption></figure></Reveal>
         </div>
       </section>
     </>

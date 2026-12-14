@@ -35,7 +35,7 @@ export function PageHero({ eyebrow, title, text, art, crumbs, children }: { eyeb
 export function ProductCard({ product: p, label }: { product: Product; label?: string }) {
   return (
     <Link to={`/products/${p.slug}`} className="group flex h-full flex-col border border-line bg-white transition-shadow hover:shadow-xl">
-      <div className="aspect-[3/2] overflow-hidden"><div className="h-full transition-transform duration-500 group-hover:scale-105"><Swatch seed={p.slug} /></div></div>
+      <div className="aspect-[4/3] overflow-hidden"><div className="h-full transition-transform duration-500 group-hover:scale-105"><Swatch seed={p.slug} /></div></div>
       <div className="flex flex-1 flex-col p-3 sm:p-5">
         <p className="font-mono text-[10px] uppercase tracking-wide text-muted sm:text-[11px] sm:tracking-wider">{p.category}</p>
         <h3 className="mt-1.5 flex-1 break-words text-sm font-bold leading-snug text-navy sm:mt-2 sm:flex-none sm:text-lg">{label ?? p.name}</h3>
@@ -50,7 +50,7 @@ export function IndustryCard({ industry: x, className = '' }: { industry: Indust
   return (
     <Link to={`/industries/${x.slug}`} className={`group relative flex min-h-[220px] sm:min-h-[320px] flex-col justify-end overflow-hidden text-white ${className}`}>
       <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"><Art kind={x.art} /></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/70 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/45 to-transparent" />
       <div className="relative p-6 lg:p-8">
         <h3 className="text-2xl font-bold">{x.name}</h3>
         <p className="mt-2 max-w-md text-sm text-white/80">{x.short}</p>

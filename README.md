@@ -19,7 +19,7 @@ Without it, forms open the visitor's email app addressed to sales@yashdachemical
 ## Content
 - Products: src/data/products.ts
 - Industries: src/data/industries.ts
-- Images: src/assets/images. Replace a file with the same name to swap it. The current set is AI-generated and low resolution; use verified, high-resolution photos before launch.
+- Images: src/assets/images. Replace a file with the same name to swap it. Confirm usage rights for every picture before launch.
 
 ## Before launch
 - Confirm contact details, product list, descriptions and industry text.
