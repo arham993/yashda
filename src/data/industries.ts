@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
     [['Flexibility and toughness', 'Meeting mechanical requirements across the service temperature range.'], ['Processing stability', 'Keeping extrusion smooth and surfaces clean.'], ['Compliance', 'Matching each formulation to the applicable cable standard and substance restrictions.']],
     'Flexible PVC compounds|Cable insulation|Cable sheathing|Polymer coloration|Plasticisation', 'pvc cpvc footwear',
     'Regulatory consideration: DOP (DEHP) and DBP are restricted for many applications, including under EU REACH and RoHS for electrical equipment. Confirm the applicable standards, customer specifications and destination-market rules before selecting a plasticiser.'),
-  i('textiles-artificial-leather', 'Textiles, Artificial Leather & Toy Clay', 'ind-artificial-leather+ind-textiles+ind-toy-clay', 'Functional Additives for Flexible Materials', 'Expansion, texture and whiteness for flexible materials.',
+  i('textiles-artificial-leather', 'Textiles, Artificial Leather & Toy Clay', 'ind-artificial-leather+ind-textiles', 'Functional Additives for Flexible Materials', 'Expansion, texture and whiteness for flexible materials.',
     'Foaming agents, microspheres, silica and pigments for synthetic leather, textile coatings and other flexible materials.',
     [['Softness and hand-feel', 'Developing the intended touch without sacrificing durability.'], ['Controlled expansion', 'Obtaining an even foam layer across coated widths.'], ['Surface texture', 'Adjusting gloss and texture reproducibly.']],
     'Synthetic leather|Textile coatings|Flexible polymer materials|Surface texture modification|Toy clay formulations', 'footwear paints-inks-coatings',
