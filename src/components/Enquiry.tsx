@@ -8,25 +8,24 @@ export const ENQUIRY: Record<EnquiryType, string> = {
   sample: 'Request a Product Sample', application: 'Discuss Your Application', partner: 'Partner With Us', general: 'Send an Enquiry',
 }
 export const EMAIL = 'sales@yashdachemicals.com'
+// Google Apps Script web app that adds each enquiry as a row in the client's sheet.
+// Set VITE_FORM_ENDPOINT at build time to send enquiries somewhere else.
+const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || 'https://script.google.com/macros/s/AKfycbz0uuTDOIroiqG-ape6E5KsNKH9JghmLonq4WI7hwNKblOUFgLPMUdhu7_s1YBNAuE3/exec'
 
 export function EnquiryForm({ type, product = '' }: { type: EnquiryType; product?: string }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
     if (data.website) return // honeypot
     delete data.website
-    const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
     const subject = `${ENQUIRY[type]}${data.product ? ` - ${data.product}` : ''}`
-    if (!endpoint) {
-      const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-      return setStatus('mail')
-    }
     setStatus('sending')
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ subject, ...data }) })
-      setStatus(res.ok ? 'sent' : 'error')
+      // text/plain keeps this a "simple" request: Apps Script cannot answer a CORS preflight.
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ subject, ...data }) })
+      const reply = await res.json().catch(() => null)
+      setStatus(res.ok && reply?.ok !== false ? 'sent' : 'error')
     } catch { setStatus('error') }
   }
   if (status === 'sent') return <p role="status" className="bg-off p-6 text-sm">Thank you. Your enquiry has been sent and our team will respond by email.</p>
@@ -43,7 +42,6 @@ export function EnquiryForm({ type, product = '' }: { type: EnquiryType; product
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <label className="flex gap-2 text-xs text-muted sm:col-span-2"><input type="checkbox" required className="mt-0.5 accent-teal" />I agree that Yashda Chemicals may use these details to respond to my enquiry.</label>
       <button className="btn-primary sm:col-span-2" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : ENQUIRY[type]}</button>
-      {status === 'mail' && <p role="status" className="text-xs text-muted sm:col-span-2">Your email app should open with the enquiry filled in. If it does not, write to {EMAIL}.</p>}
       {status === 'error' && <p role="alert" className="text-xs text-red-700 sm:col-span-2">The enquiry could not be sent. Please try again or email {EMAIL}.</p>}
     </form>
   )
